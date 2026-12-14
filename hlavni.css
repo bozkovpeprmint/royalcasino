@@ -1,0 +1,388 @@
+:root {
+    --gold: #ffd24a;
+    --gold-light: #ffe38a;
+    --purple: #a855f7;
+    --purple-deep: #6d28d9;
+    --magenta: #e040fb;
+    --bg: #08040f;
+    --panel: #140d28;
+    --panel-light: #1c1236;
+    --line: #33255c;
+    --text: #f6f3ff;
+    --muted: #a99cc4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: #07030d;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: Arial, "Segoe UI", sans-serif;
+    background:
+        linear-gradient(180deg, #07030db8, #07030de6),
+        radial-gradient(circle at 14% -12%, #3b1a6e66 0%, transparent 38%),
+        radial-gradient(circle at 86% -8%, #5e1a5866 0%, transparent 36%),
+        radial-gradient(circle at 50% 118%, #22103f66 0%, transparent 46%),
+        url("fotky/pozadi.png") center / cover no-repeat fixed,
+        #07030d;
+}
+
+/* HLAVIČKA */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: block;
+    padding: 0;
+    background: #0b0618d9;
+    border-bottom: 1px solid #2a1d4d;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-shadow: 0 0 24px #ffd24a55;
+    transition: color .2s, text-shadow .2s;
+}
+
+.logo:hover {
+    color: #fff;
+    filter: none;
+    transform: none;
+    text-shadow: 0 0 26px #a855f7aa;
+}
+
+.logo-mark {
+    margin-right: 2px;
+    color: var(--purple);
+}
+
+.logo-light {
+    font-weight: 400;
+    color: #d9c7ff;
+}
+
+.balance {
+    white-space: nowrap;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #1d1238, #150d2a);
+    border: 1px solid #3a2a63;
+    color: var(--gold-light);
+    font-weight: bold;
+    box-shadow: inset 0 1px 0 #ffffff14;
+}
+
+/* MENU */
+
+.menu.hidden {
+    display: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 56px 20px 20px;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 720px;
+    max-width: 90vw;
+    height: 320px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, #07030de0 0%, #07030da8 45%, transparent 74%);
+    pointer-events: none;
+}
+
+.eyebrow {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 7px 16px;
+    border: 1px solid #ffd24a33;
+    border-radius: 999px;
+    background: #07030da8;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 8px #000;
+}
+
+.hero h1 {
+    position: relative;
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    text-shadow: 0 4px 18px #000e, 0 0 44px #000b;
+}
+
+.hero h1 span {
+    background: linear-gradient(135deg, #ffe38a 0%, #ffd24a 45%, #ff9d3d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 26px #ffd24a55);
+}
+
+.hero-text {
+    position: relative;
+    margin: 16px auto 0;
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+    text-shadow: 0 2px 10px #000, 0 0 22px #000c;
+}
+
+.hero-line {
+    position: relative;
+    width: 110px;
+    height: 3px;
+    margin: 28px auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, transparent, var(--purple), var(--magenta), var(--gold), transparent);
+    box-shadow: 0 0 20px #a855f766;
+}
+
+/* RÁMEČKY HER */
+
+.games {
+    max-width: 1180px;
+    margin: 26px auto;
+    padding: 10px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 380px));
+    justify-content: center;
+    gap: 28px;
+}
+
+.game-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    background: linear-gradient(180deg, var(--panel-light) 0%, var(--panel) 100%);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 #ffffff12, 0 10px 30px #00000066;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--purple);
+    box-shadow: 0 22px 55px #000a, 0 0 38px #a855f740;
+}
+
+.game-card:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* MÍSTO PRO FOTKU */
+
+.card-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(45deg, #ffffff06 0 10px, transparent 10px 20px),
+        radial-gradient(circle at 50% 25%, #4a2a80, #140d28 75%);
+}
+
+.card-media::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    height: 42%;
+    background: linear-gradient(180deg, transparent, #08040fe6 88%);
+    pointer-events: none;
+}
+
+.card-media img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform .35s ease;
+}
+
+.game-card:hover .card-media img {
+    transform: scale(1.05);
+}
+
+.media-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #b9a8d6;
+}
+
+.media-icon {
+    font-size: 58px;
+    line-height: 1;
+    filter: drop-shadow(0 6px 18px #a855f766);
+}
+
+.media-hint {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* NÁZEV RÁMEČKU */
+
+.card-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    margin: 0;
+    padding: 18px 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gold-light);
+    text-shadow: 0 2px 8px #000, 0 0 18px #000c;
+}
+
+/* HERNÍ OBRAZOVKA */
+
+main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.game {
+    width: calc(100% - 32px);
+    max-width: 1000px;
+    margin: 24px auto;
+    background: linear-gradient(180deg, #171029, #120c22);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px #0008, inset 0 1px 0 #ffffff10;
+    animation: gameIn .3s ease;
+}
+
+@keyframes gameIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.game-topbar {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.back-button {
+    padding: 9px 15px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #251846, #1a1130);
+    border: 1px solid var(--line);
+    color: #d9c7ff;
+    font-size: 13px;
+}
+
+.back-button:hover {
+    background: linear-gradient(135deg, var(--purple), var(--purple-deep));
+    border-color: var(--purple);
+    color: #fff;
+}
+
+.history {
+    max-width: 1000px;
+    margin: 0 auto 34px;
+    padding: 0 20px;
+    text-align: left;
+}
+
+.history h3 {
+    color: var(--gold-light);
+    letter-spacing: 1px;
+}
+
+.games {
+    margin-bottom: 60px;
+}
+
+@media (max-width: 600px) {
+    .header-inner {
+        padding: 14px 16px;
+    }
+
+    .logo {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    .balance {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+
+    .hero {
+        padding-top: 34px;
+    }
+
+    .game {
+        width: calc(100% - 20px);
+    }
+}

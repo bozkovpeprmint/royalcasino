@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROYAL CASINO</title>
+
+    <!-- Styl hry (automaty) -->
+    <link rel="stylesheet" href="html.css">
+    <!-- Styl hlavní stránky a menu -->
+    <link rel="stylesheet" href="hlavni.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <button class="logo" type="button" onclick="showMenu()" title="Zpět na menu">
+                <span class="logo-mark">♛</span> ROYAL <span class="logo-light">CASINO</span>
+            </button>
+
+            <div class="balance">🪙 <span id="balance">10000</span> kreditů</div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ================= MENU ================= -->
+        <section id="menu" class="menu">
+
+            <div class="hero">
+                <p class="eyebrow">Vítejte v královském kasinu</p>
+                <h1>Královské <span>automaty</span></h1>
+                <p class="hero-text">Pět výherních linií, divoký žolík, free spiny i progresivní jackpot. Klikni na rámeček a hra se otevře přímo tady.</p>
+                <div class="hero-line"></div>
+            </div>
+
+            <section class="games" aria-label="Herní mód">
+
+                <!--
+                    FOTKA:
+                    Do složky "fotky" vlož soubor sloty.jpg.
+                    Jakmile tam fotka bude, automaticky se zobrazí místo zástupného symbolu.
+                -->
+
+                <a class="game-card" href="#" onclick="openGame('slots'); return false;" aria-label="Otevřít hru Royal Slots">
+                    <div class="card-media">
+                        <img src="fotky/sloty.jpg" alt="Royal Slots" onerror="this.remove()">
+                        <div class="media-placeholder">
+                            <span class="media-icon">🎰</span>
+                            <span class="media-hint">📷 Sem patří fotka</span>
+                        </div>
+                        <h2 class="card-title">Royal Slots</h2>
+                    </div>
+                </a>
+
+            </section>
+
+        </section>
+
+        <!-- ================= HRA ================= -->
+        <div id="gameView" hidden>
+
+            <section id="slots" class="game">
+                <div class="game-topbar">
+                    <button class="back-button" type="button" onclick="showMenu()">← Zpět na menu</button>
+                </div>
+
+                <h1>🎰 ROYAL SLOTS</h1>
+                <p class="info">5 linií · WILD 🃏 nahradí cokoliv · 3+ SCATTER 🎰 = free spiny ×2</p>
+
+                <div class="slot-machine">
+                    <div class="machine-top">
+                        <span class="jackpot-label">💎 Progresivní jackpot</span>
+                        <strong class="jackpot-value" id="jackpot">25 000</strong>
+                    </div>
+
+                    <div class="reels" id="reels" aria-label="Výherní válce"></div>
+
+                    <div class="free-hud" id="freeHud" hidden>
+                        🎁 FREE SPINY · zbývá <b id="freeLeft">0</b> · multiplikátor <b>×2</b>
+                    </div>
+
+                    <div class="win-banner" id="slotResult">Hodně štěstí!</div>
+
+                    <div class="slot-controls">
+                        <div class="bet-box" title="Sázka na jedno točení">
+                            <button type="button" onclick="changeBet(-100)" aria-label="Snížit sázku">−</button>
+                            <input type="number" id="slotBet" value="100" min="10" step="10" aria-label="Sázka">
+                            <button type="button" onclick="changeBet(100)" aria-label="Zvýšit sázku">+</button>
+                            <button type="button" onclick="maxBet()">MAX</button>
+                        </div>
+                        <button class="gold spin-btn" id="spinBtn" type="button" onclick="spin()">ROZTOČIT 🎰</button>
+                    </div>
+
+                    <div class="auto-row">
+                        <label>Autoplay
+                            <select id="autoSelect">
+                                <option value="10">10×</option>
+                                <option value="25">25×</option>
+                                <option value="50">50×</option>
+                                <option value="100">100×</option>
+                            </select>
+                        </label>
+                        <button id="autoBtn" type="button" onclick="startAuto()">AUTO ▶</button>
+                        <button id="soundBtn" type="button" onclick="toggleSound()" title="Zvuk">🔊</button>
+                        <button id="bonusBtn" type="button" onclick="claimBonus()" hidden>🎁 +500</button>
+                        <button id="riskBtn" type="button" onclick="openGamble()" hidden>⚡ RISK</button>
+                    </div>
+
+                    <div class="gamble" id="gamble" hidden>
+                        <p id="gambleInfo">Riskuj výhru na barvu karty.</p>
+                        <div class="gamble-row">
+                            <button class="red-btn" type="button" onclick="riskGamble('red')">♥ ČERVENÁ</button>
+                            <div class="gamble-card" id="gambleCard">🂠</div>
+                            <button class="black-btn" type="button" onclick="riskGamble('black')">♠ ČERNÁ</button>
+                        </div>
+                        <button class="back-button" type="button" onclick="closeGamble()">Vzít výhru</button>
+                    </div>
+
+                    <div class="paytable" id="paytable"></div>
+                    <p class="pay-note">Výplaty jsou za 3 stejné symboly na lince (násobek sázky na linku) · 🃏 je divoký žolík · 3× 7️⃣ = JACKPOT</p>
+
+                    <div class="stats-grid">
+                        <div class="stat"><b id="statSpins">0</b><span>Točení</span></div>
+                        <div class="stat"><b id="statWins">0</b><span>Výher</span></div>
+                        <div class="stat"><b id="statBest">0</b><span>Největší</span></div>
+                        <div class="stat"><b id="statRtp">—</b><span>Výnosnost</span></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="history">
+                <h3>📜 POSLEDNÍ VÝHRY</h3>
+                <div id="history">Zatím žádné výhry.</div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- VÝHERNÍ VIDEO -->
+    <div id="winVideoOverlay" class="video-overlay">
+        <div class="video-container">
+            <h1>🎉 GRATULUJEME! VYHRÁL JSI! 🎉</h1>
+
+            <video id="winVideo" playsinline preload="auto" disablepictureinpicture
+                   controlslist="nodownload noplaybackrate noremoteplayback">
+                <source src="win.mp4" type="video/mp4">
+                Tvůj prohlížeč nepodporuje video.
+            </video>
+
+            <p class="video-hint">Výherní video nelze přeskočit</p>
+        </div>
+    </div>
+
+    <script src="casino.js"></script>
+    <script src="hlavni.js"></script>
+
+</body>
+</html>
